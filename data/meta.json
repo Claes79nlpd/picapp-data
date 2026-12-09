@@ -1,0 +1,26 @@
+{
+ "u": "2026-12-09",
+ "n": {
+  "mat": 5317,
+  "centrum": 399,
+  "syst": 422,
+  "apo": 1112,
+  "bens": 3308,
+  "bank": 1841,
+  "sk": 5330,
+  "fs": 5168,
+  "sh": 242,
+  "vc": 1560,
+  "ab": 702,
+  "po": 250,
+  "br": 602,
+  "amb": 43,
+  "krog": 1217,
+  "arena": 3750,
+  "hotell": 2516,
+  "park": 1301,
+  "ladd": 3864,
+  "heli": 196
+ },
+ "src": "OpenStreetMap-bidragsgivare (ODbL), Geofabrik"
+}
