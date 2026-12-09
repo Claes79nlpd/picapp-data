@@ -28,6 +28,21 @@ jobs:
           osmium export poi.osm.pbf -f geojsonseq -o poi.geojsonseq --geometry-types=point,polygon
       - name: Bygg filerna
         run: python3 scripts/build.py poi.geojsonseq data
+      - name: Bygg vägrutor
+        run: |
+          osmium tags-filter -o roads.osm.pbf sweden.osm.pbf w/highway=motorway,trunk,primary,secondary,tertiary,unclassified,residential,motorway_link,trunk_link,primary_link,secondary_link,tertiary_link,living_street,road
+          osmium export roads.osm.pbf -f geojsonseq -o roads.geojsonseq --geometry-types=linestring --add-unique-id=type_id
+          python3 scripts/roads.py roads.geojsonseq roads_out
+          du -sh roads_out; ls roads_out | wc -l
+      - name: Spara vägrutor (egen gren utan historik)
+        run: |
+          cd roads_out
+          git init -q -b roads
+          git config user.name "picapp-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          echo "Vägrutor för PICapp – OpenStreetMap-bidragsgivare (ODbL). Byggs om varje månad." > README.md
+          git add -A && git commit -qm "Vägrutor $(date -u +%Y-%m-%d)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" roads
       - name: Spara
         run: |
           git config user.name "picapp-data-bot"
